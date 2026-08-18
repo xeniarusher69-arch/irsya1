@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Irsya ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff758c,#ffb6c8);
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* AMPLOP */
+
+.envelope{
+  width:300px;
+  height:200px;
+  background:white;
+  position:relative;
+  cursor:pointer;
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.flap{
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:150px solid transparent;
+  border-right:150px solid transparent;
+  border-top:100px solid #ff5577;
+  top:0;
+  left:0;
+  transform-origin:top;
+  transition:.8s;
+  z-index:3;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.letter{
+  position:absolute;
+  width:260px;
+  height:180px;
+  background:#fffdf5;
+  left:20px;
+  top:10px;
+  text-align:center;
+  padding:20px;
+  border-radius:5px;
+  transition:1s;
+  z-index:2;
+}
+
+.envelope.open .letter{
+  transform:translateY(-140px);
+}
+
+.heart{
+  font-size:50px;
+  margin-top:30px;
+}
+
+.tap{
+  color:#ff5577;
+  font-weight:bold;
+}
+
+/* SURAT */
+
+.content{
+  display:none;
+  width:90%;
+  max-width:390px;
+  background:#fffdf5;
+  padding:30px 23px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  text-align:center;
+  animation:muncul 1s ease;
+}
+
+.content h1{
+  color:#ff5577;
+}
+
+.content p{
+  color:#555;
+  line-height:1.6;
+}
+
+.nama{
+  color:#ff5577;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.question{
+  font-size:21px;
+  font-weight:bold;
+  color:#333;
+  margin-top:25px;
+}
+
+button{
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:17px;
+  cursor:pointer;
+  margin:10px;
+}
+
+.yes{
+  background:#ff5577;
+  color:white;
+}
+
+.no{
+  background:#ddd;
+  color:#555;
+  position:absolute;
+}
+
+#hasil{
+  display:none;
+  color:#ff5577;
+  font-weight:bold;
+  margin-top:20px;
+}
+
+.fall{
+  position:absolute;
+  top:-30px;
+  font-size:25px;
+  animation:jatuh 4s linear forwards;
+}
+
+@keyframes muncul{
+  from{
+    opacity:0;
+    transform:scale(.7);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes jatuh{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AMPLOP -->
+
+<div class="envelope" id="envelope" onclick="bukaSurat()">
+
+  <div class="flap"></div>
+
+  <div class="letter">
+
+    <div class="heart">💌</div>
+
+    <div class="tap">
+      Untuk Irsya ❤️
+    </div>
+
+    <small>Tekan surat ini</small>
+
+  </div>
+
+</div>
+
+
+<!-- SURAT -->
+
+<div class="content" id="content">
+
+  <div style="font-size:45px;">💌</div>
+
+  <h1>Untuk Irsya</h1>
+
+  <p>
+    Hai Irsya...
+  </p>
+
+  <p>
+    Ada sesuatu yang sebenarnya
+    ingin banget aku sampaikan.
+  </p>
+
+  <p>
+    Aku senang setiap kali bisa ngobrol
+    sama kamu. Dan semakin lama,
+    aku sadar kalau perasaanku
+    ke kamu bukan cuma sekadar teman.
+  </p>
+
+  <div class="nama">
+    Irsya, aku suka kamu ❤️
+  </div>
+
+  <p>
+    Aku nggak mau maksa kamu.
+    Aku cuma ingin jujur tentang
+    perasaanku.
+  </p>
+
+  <div class="question">
+    Irsya...<br>
+    Mau nggak jadi pacarku? ❤️
+  </div>
+
+  <button class="yes" onclick="iya()">
+    Mau ❤️
+  </button>
+
+  <button class="no"
+          id="noBtn"
+          onmouseover="kabur()"
+          ontouchstart="kabur()">
+    Tidak 😭
+  </button>
+
+  <div id="hasil"></div>
+
+</div>
+
+
+<script>
+
+function bukaSurat(){
+
+  let amplop = document.getElementById("envelope");
+
+  amplop.classList.add("open");
+
+  setTimeout(function(){
+
+    amplop.style.display="none";
+
+    document.getElementById("content").style.display="block";
+
+  },1300);
+}
+
+
+/* TOMBOL TIDAK SELALU KABUR */
+
+function kabur(){
+
+  let tombol = document.getElementById("noBtn");
+
+  let maxX = window.innerWidth - tombol.offsetWidth;
+  let maxY = window.innerHeight - tombol.offsetHeight;
+
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+
+  tombol.style.left = x + "px";
+  tombol.style.top = y + "px";
+}
+
+
+/* KALAU PILIH MAU */
+
+function iya(){
+
+  let hasil = document.getElementById("hasil");
+
+  hasil.style.display="block";
+
+  hasil.innerHTML =
+  "YEAYYYY Irsyaaa ❤️😭<br><br>" +
+  "Mulai hari ini kamu jadi seseorang yang spesial buat aku. ❤️";
+
+  for(let i=0;i<50;i++){
+
+    setTimeout(function(){
+
+      let h = document.createElement("div");
+
+      h.className="fall";
+      h.innerHTML="❤️";
+
+      h.style.left=Math.random()*100+"vw";
+
+      h.style.animationDuration =
+      (2+Math.random()*3)+"s";
+
+      document.body.appendChild(h);
+
+      setTimeout(function(){
+        h.remove();
+      },5000);
+
+    },i*70);
+  }
+}
+
+</script>
+
+</body>
+</html>
